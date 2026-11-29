@@ -152,6 +152,7 @@ def page(title, body, active="", crumb="", subdir=False):
     items = [("index.html", "Overview", "总览"), ("species/index.html", "Species", "物种"),
              ("afp/index.html", "AFP/IBP", "抗冻/冰结合"), ("solvents.html", "Solvents", "溶剂统计"),
              ("experiments.html", "Experiments", "实验参数"), ("methods.html", "Methods", "采集方法"),
+             ("analysis.html", "Data Audit", "数据审计"),
              ("downloads.html", "Downloads", "下载"), ("api.html", "API", "API")]
     nav = "".join(
         f'<a href="{pre}{h}" class="{"on" if k==active else ""}" data-zh="{zh}">{t}</a>'
@@ -160,6 +161,7 @@ def page(title, body, active="", crumb="", subdir=False):
                              [("index.html","Overview","","总览"),("species/index.html","Species","","物种"),
                               ("afp/index.html","AFP/IBP","","抗冻/冰结合"),("solvents.html","Solvents","","溶剂统计"),
                               ("experiments.html","Experiments","","实验参数"),("methods.html","Methods","","采集方法"),
+                              ("analysis.html","Data Audit","analysis","数据审计"),
                               ("downloads.html","Downloads","","下载"),("api.html","API","","API")]]])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -808,6 +810,49 @@ sqlite3 dataset.db "SELECT accession, nucleotide, start, stop, strand, mapping_s
 <p style="font-size:13.5px">{esc(cfg['site'].get('citation_en', cfg['site'].get('citation','')))}</p></div>"""
 open(f"{OUT}/api.html", "w", encoding="utf-8").write(page("API", b, "api"))
 print("api ✓", flush=True)
+
+# ================= Data audit page (P0 inventory, audit snapshot v3.8.2, 2026-11-29) =================
+INV_ROWS = [
+    ("salt", 86, 357067, 350866, 139372, 64, 60914),
+    ("meso", 25, 126616, 113404, 72932, 31456, 129),
+    ("cold", 30, 118625, 118322, 75363, 1369, 42777),
+    ("solvent", 14, 99627, 97425, 53537, 137, 48912),
+    ("ph", 26, 76705, 73185, 54814, 394, 24408),
+    ("thermo", 87, 36295, 36295, 36267, 39, 36295),
+    ("arsenic", 7, 32331, 32284, 27282, 1194, 0),
+    ("magnetotactic", 5, 23304, 22426, 16776, 0, 0),
+    ("oligotrophic", 6, 16307, 16301, 14208, 14, 0),
+    ("rad", 6, 12073, 12073, 11713, 4, 11903),
+    ("metal", 6, 11552, 11549, 11099, 8, 0),
+    ("piezo", 5, 10354, 10353, 9427, 3, 8254),
+    ("xerophilic", 4, 738, 723, 416, 51, 0),
+    ("endolithic", 2, 6, 6, 6, 0, 0),
+]
+inv_tr = "".join(
+    f"<tr><td><b>{esc(POOL_EN.get(p, p))}</b></td><td>{sp:,}</td><td>{pr:,}</td><td>{uq:,}</td>"
+    f"<td>{cl:,}</td><td>{lb:,}</td><td>{st:,}</td></tr>"
+    for p, sp, pr, uq, cl, lb, st in INV_ROWS)
+analysis_body = f"""
+<div class="card"><h2 data-zh="证据金字塔">Evidence pyramid — three layers, never mixed</h2>
+<p class="muted">Species tolerance is NOT protein tolerance: species-level environment evidence is used only as weak supervision or prior, never copied onto proteins. All numbers below were measured on the frozen audit snapshot (dataset v3.8.2, read-only SQL, 2026-11-29); the browsing layer is {esc(RELEASE)}.</p>
+<div class="grid">
+<div class="card"><h3>Level 1 · direct protein assays</h3><p style="font-size:22px;margin:4px 0"><b>34,733</b> <span class="muted" style="font-size:13px">proteins · 3.77%</span></p><p style="font-size:13.5px">Tm / Topt / pHopt measured on the WT protein (Meltome Atlas + BRENDA to/pho, WT-only records).</p></div>
+<div class="card"><h3>Level 2 · species environment evidence</h3><p style="font-size:22px;margin:4px 0"><b>309</b> <span class="muted" style="font-size:13px">species · 231 BacDive-quantified</span></p><p style="font-size:13.5px">Quantified axes: temperature 223, pH 77, salt 140; at least two axes on 173 species, all three on 44 — the basis for non-exclusive, multi-axis environment modelling.</p></div>
+<div class="card"><h3>Level 3 · sequence &amp; structure inference</h3><p style="font-size:22px;margin:4px 0"><b>921,600</b> <span class="muted" style="font-size:13px">proteins · 895,009 unique sequences</span></p><p style="font-size:13.5px">ESM-2 representations, predicted structures, homology — the inference layer for proteins without direct evidence.</p></div>
+</div></div>
+<div class="card"><h2 data-zh="14 类环境盘点">Per-pool inventory (14 environmental groups)</h2>
+<table><tr><th>Pool</th><th>Species</th><th>Proteins</th><th>Unique seqs</th><th>Clusters*</th><th>Labeled proteins**</th><th>With structure</th></tr>
+{inv_tr}
+<tr><td><b>Total</b></td><td><b>309</b></td><td><b>921,600</b></td><td><b>895,009</b></td><td><b>461,456</b></td><td><b>34,733</b></td><td><b>233,592</b></td></tr>
+</table>
+<p class="muted">* A cluster may contain proteins from several pools: 37,467 of 461,456 clusters are cross-pool, so per-pool cluster counts sum to 523,212 rather than the global total. ** Proteins with direct WT experimental labels (union of Meltome Atlas and BRENDA Topt/pHopt): meso 31,456 · cold 1,369 · arsenic 1,194 · ph 394 · solvent 137 · xerophilic 51 · salt 64 (0.02% of the pool) · thermo 39 · oligotrophic 14 · metal 8 · rad 4 · piezo 3 · magnetotactic 0 · endolithic 0.</p></div>
+<div class="card"><h2 data-zh="结构覆盖偏斜">Structure coverage is pool-skewed</h2>
+<p style="font-size:13.5px">Structures exist for 233,592 proteins but cover only 8 of 14 pools: thermo 36,295 (100% of the pool), salt 60,914, solvent 48,912, cold 42,777, ph 24,408, rad 11,903, piezo 8,254 — while meso has 129 and arsenic, magnetotactic, metal, oligotrophic, xerophilic and endolithic have none. Structure features must therefore remain optional inputs, never hard requirements, in any model trained on this database.</p></div>
+<div class="card"><h2 data-zh="口径与方法">Method &amp; provenance</h2>
+<p style="font-size:13.5px">Frozen audit snapshot <code>dataset_v3.8.2_audit.db</code> (SQLite, opened read-only). Clusters: MMseqs2 linclust 50% global (<code>aln_cluster.tsv</code>, 921,600 members). Labels: WT-only records (mutation field empty). Scripts and CSV outputs live in the EnvTolDB-ML project (<code>experiments/p0_inventory/</code>, <code>06_reports/p0_inventory/</code>). These numbers describe the audit snapshot and are date-stamped; they are not recomputed from the live browsing database.</p></div>
+"""
+open(f"{OUT}/analysis.html", "w", encoding="utf-8").write(page("Data Audit", analysis_body, "analysis"))
+print("analysis OK", flush=True)
 
 # ================= Pages workflow =================
 wf = """name: Deploy EnvTolDB to GitHub Pages
