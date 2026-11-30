@@ -7,7 +7,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist"
+# Isolated builds use dist/; the deployed repository itself is the site root.
+DIST = ROOT / "dist" if (ROOT / "dist" / "index.html").exists() else ROOT
 CONTENT = ROOT / "content"
 
 
