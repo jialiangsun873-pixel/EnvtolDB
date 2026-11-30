@@ -1,0 +1,15 @@
+{
+  "brand": "EnvTolDB",
+  "tagline": "Environment-Tolerant Proteome Database",
+  "navigation": [
+    {"key": "research", "label": "Research", "label_zh": "研究", "href": "/research/"},
+    {"key": "database", "label": "Database", "label_zh": "数据库", "href": "/database/"},
+    {"key": "collections", "label": "Collections", "label_zh": "专题集", "href": "/collections/"},
+    {"key": "resources", "label": "Resources", "label_zh": "资源", "href": "/resources/"},
+    {"key": "about", "label": "About", "label_zh": "关于", "href": "/about/"}
+  ],
+  "footer": {
+    "license": "MIT (code) / CC-BY 4.0 (data), subject to upstream source terms",
+    "citation": "EnvProGen manuscript (in preparation) and the underlying source databases"
+  }
+}

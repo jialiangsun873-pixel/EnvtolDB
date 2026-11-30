@@ -1,119 +1,21 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f5f7">
-<title>Experiments · EnvTolDB</title>
-<meta name="description" content="EnvTolDB — environment-tolerant proteome database: 301 organisms, 892,811 UniProt proteins, 973,185 experimental measurements, 2.44M EC annotations.">
-<style>
-:root{color-scheme:light dark;--ink:#1d1d1f;--soft:#48484a;--faint:#6e6e73;--line:rgba(60,60,67,.13);--bg:#f5f5f7;--card:rgba(255,255,255,.74);--header:rgba(249,249,251,.76);--accent:#007aff;--accent-ink:#0066cc;--ok:#248a3d;--ok-bg:rgba(52,199,89,.14);--no:#ff3b30;--no-bg:rgba(255,59,48,.12);--warn:#9a6200;--warn-bg:rgba(255,159,10,.15);--radius:24px;--shadow:0 18px 50px rgba(28,38,60,.10),0 2px 8px rgba(28,38,60,.05);--shadow-soft:0 8px 24px rgba(28,38,60,.08);--glass:blur(24px) saturate(180%)}
-@media(prefers-color-scheme:dark){:root{--ink:#f5f5f7;--soft:#d1d1d6;--faint:#98989d;--line:rgba(255,255,255,.11);--bg:#111114;--card:rgba(44,44,46,.74);--header:rgba(28,28,30,.78);--accent:#0a84ff;--accent-ink:#409cff;--ok:#30d158;--ok-bg:rgba(48,209,88,.15);--no:#ff453a;--no-bg:rgba(255,69,58,.14);--warn:#ffd60a;--warn-bg:rgba(255,214,10,.13);--shadow:0 22px 60px rgba(0,0,0,.34),0 2px 10px rgba(0,0,0,.22);--shadow-soft:0 10px 30px rgba(0,0,0,.26)}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}html{background:var(--bg)}body{position:relative;isolation:isolate;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 2%,rgba(0,122,255,.13),transparent 30%),radial-gradient(circle at 94% 12%,rgba(52,199,89,.09),transparent 28%),radial-gradient(circle at 50% 100%,rgba(255,159,10,.06),transparent 34%)}::selection{background:rgba(0,122,255,.24)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{touch-action:manipulation}a,button,input,summary{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid rgba(0,122,255,.34);outline-offset:3px}
-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
-.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}.brand svg{width:27px;height:27px;color:var(--accent)}.brand small{display:block;font-weight:500;font-size:10.5px;color:var(--faint);margin-top:-2px;letter-spacing:.01em}
-nav{display:flex;gap:3px;flex-wrap:wrap;padding:4px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(28,38,60,.06);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}nav a{padding:7px 12px;border-radius:13px;color:var(--soft);font-size:13px;font-weight:550;line-height:1.2;min-height:34px;display:inline-flex;align-items:center}nav a:hover{background:rgba(120,120,128,.10);color:var(--ink);text-decoration:none}nav a.on{background:rgba(0,122,255,.13);color:var(--accent);font-weight:650}
-.hdr-right{margin-left:auto;display:flex;align-items:center;gap:9px}.langbtn{border:1px solid var(--line);background:var(--card);border-radius:13px;padding:7px 11px;font-size:12.5px;cursor:pointer;color:var(--soft);min-height:36px;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}.langbtn:hover{color:var(--ink);background:rgba(120,120,128,.12)}.gh{font-size:12.5px;color:var(--soft);border:1px solid var(--line);background:var(--card);border-radius:13px;padding:7px 11px;min-height:36px;display:inline-flex;align-items:center}.gh:hover{color:var(--ink);text-decoration:none;background:rgba(120,120,128,.12)}
-main{max-width:1180px;margin:0 auto;padding:30px 20px 76px}main>*{animation:iosReveal .58s cubic-bezier(.2,.75,.25,1) both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(5){animation-delay:.2s}main>*:nth-child(n+6){animation-delay:.24s}@keyframes iosReveal{from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:none}}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.90),rgba(238,244,255,.76));border:1px solid rgba(255,255,255,.82);border-radius:32px;padding:38px 38px 30px;margin-bottom:24px;box-shadow:var(--shadow)}@media(prefers-color-scheme:dark){.hero{background:linear-gradient(145deg,rgba(44,44,46,.92),rgba(22,36,55,.82));border-color:var(--line)}}.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:999px;filter:blur(8px);opacity:.72}.hero::before{width:260px;height:260px;right:-70px;top:-110px;background:radial-gradient(circle,rgba(0,122,255,.24),transparent 68%)}.hero::after{width:220px;height:220px;left:36%;bottom:-160px;background:radial-gradient(circle,rgba(52,199,89,.17),transparent 68%)}.hero>*{position:relative;z-index:1}.hero h1{font-size:34px;line-height:1.12;margin:0 0 7px;letter-spacing:-.045em;font-weight:720}.hero .tag{font-size:15.5px;color:var(--soft);margin-bottom:18px;max-width:850px}.badge-line{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.rel{background:var(--accent);color:#fff;font-size:12px;padding:5px 12px;border-radius:999px;font-weight:650;box-shadow:0 6px 16px rgba(0,122,255,.22)}.rel2{background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:12px;padding:5px 12px;border-radius:999px;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
-.srch{display:flex;gap:9px;max-width:590px}.srch input{flex:1;padding:12px 16px;font-size:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}.srch input:focus{outline:none;border-color:rgba(0,122,255,.55);box-shadow:0 0 0 4px rgba(0,122,255,.12)}.srch button{padding:11px 20px;font-size:14px;border-radius:15px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-weight:650;box-shadow:0 8px 20px rgba(0,122,255,.20)}.srch button:hover{background:var(--accent-ink)}.srch button:active{transform:scale(.97)}.hint{font-size:12px;color:var(--faint);margin-top:8px}
-.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 17px;min-width:154px;box-shadow:var(--shadow-soft);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}.chip b{font-size:23px;line-height:1.15;display:block;letter-spacing:-.035em}.chip span{font-size:11.5px;color:var(--faint)}
-h2.sec{font-size:20px;letter-spacing:-.025em;margin:30px 0 14px}h2{font-size:19px;margin:0 0 13px;letter-spacing:-.02em}h3{font-size:15px;margin:20px 0 7px;letter-spacing:-.01em}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:21px 22px;margin-bottom:18px;box-shadow:var(--shadow-soft);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.pcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 19px;box-shadow:var(--shadow-soft);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.pcard b{font-size:15px;letter-spacing:-.01em}.pcard .n{font-size:26px;font-weight:720;letter-spacing:-.04em;display:block;margin:3px 0}.pcard .m{font-size:12px;color:var(--faint);display:block;margin-bottom:9px}
-table{border-collapse:separate;border-spacing:0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:13px;box-shadow:0 8px 26px rgba(28,38,60,.05);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}th{background:rgba(120,120,128,.08);text-align:left;padding:11px 13px;font-weight:650;white-space:nowrap;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}th:hover{background:rgba(120,120,128,.13)}td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}tbody tr:hover td,tr:hover td{background:rgba(0,122,255,.045)}
-.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.35;white-space:nowrap;background:rgba(0,122,255,.11);color:var(--accent)}.b-ok,.badge.ok{background:var(--ok-bg);color:var(--ok)}.b-no,.badge.bad{background:var(--no-bg);color:var(--no)}.badge.warn,.b-grade{background:var(--warn-bg);color:var(--warn)}.bar{height:10px;border-radius:999px;display:inline-block;vertical-align:middle}.bar-neg{background:var(--no)}.bar-pos{background:var(--ok)}.muted{color:var(--faint);font-size:12.5px}.note{background:rgba(0,122,255,.085);border:1px solid rgba(0,122,255,.16);color:var(--accent-ink);padding:12px 16px;border-radius:18px;margin-bottom:18px;font-size:13.5px;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}.warnbox{background:var(--warn-bg);border:1px solid rgba(255,159,10,.20);border-radius:18px;padding:12px 15px;margin:14px 0;color:var(--warn)}.err{background:var(--no-bg);border:1px solid rgba(255,59,48,.18);color:var(--no);padding:10px 15px;border-radius:16px;margin-bottom:14px;font-size:13px}
-code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;background:rgba(120,120,128,.11);padding:2px 6px;border-radius:6px}pre,.seq{font:12px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:rgba(120,120,128,.09);border:1px solid var(--line);padding:14px;border-radius:18px;overflow:auto;max-height:380px}.seq{word-break:break-all}input,button{font-size:13.5px;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit}input{width:340px;max-width:100%}input:focus{outline:none;border-color:rgba(0,122,255,.5);box-shadow:0 0 0 4px rgba(0,122,255,.10)}button{background:var(--accent);color:#fff;border-color:transparent;cursor:pointer;font-weight:650}button:hover{background:var(--accent-ink)}button:active{transform:scale(.98)}.btn{display:inline-flex;align-items:center;padding:10px 16px;border-radius:14px;background:var(--accent);color:#fff;font-weight:650}.btn:hover{background:var(--accent-ink);text-decoration:none}
-details{border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin:10px 0;background:var(--card)}summary{cursor:pointer;font-weight:650;font-size:13.5px}.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px}.kv dt{color:var(--faint)}.kv dd{margin:0}.crumb{font-size:12.5px;color:var(--faint);margin-bottom:16px}.crumb a{color:var(--faint)}footer{max-width:1180px;margin:28px auto 52px;padding:18px 20px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
-@media(hover:hover) and (pointer:fine){.card:hover,.pcard:hover{transform:translateY(-3px);box-shadow:0 22px 54px rgba(28,38,60,.13);border-color:rgba(0,122,255,.18)}.chip:hover{transform:translateY(-2px)}}
-@media(max-width:760px){header{padding:10px 14px;gap:10px}.brand{width:calc(100% - 120px)}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;border-radius:16px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}.hdr-right{margin-left:auto}.gh{display:none}main{padding:22px 14px 60px}.hero{padding:26px 22px 22px;border-radius:26px}.hero h1{font-size:29px}.hero .tag{font-size:14.5px}.srch{flex-direction:column}.srch button{width:100%}.chips{gap:9px}.chip{min-width:calc(50% - 5px);padding:12px 14px}.card{padding:17px 16px;border-radius:21px}.grid{grid-template-columns:1fr}table{display:block;overflow-x:auto;border-radius:18px}.kv{grid-template-columns:1fr;gap:3px}.kv dd{margin-bottom:9px}footer{margin:20px 14px 40px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<header>
-  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.6 20.4 7.4v9.2L12 21.4 3.6 16.6V7.4Z"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 5v2.8M12 16.2V19M5.7 8.5l2.4 1.4M15.9 14.1l2.4 1.4M18.3 8.7l-2.4 1.3M8.1 14l-2.4 1.4" opacity=".5"/></svg><span>EnvTolDB<small>Environment-Tolerant Proteome Database</small></span></a>
-  <nav><a href="index.html" class="" data-zh="总览">Overview</a><a href="species/index.html" class="" data-zh="物种">Species</a><a href="afp/index.html" class="" data-zh="抗冻/冰结合">AFP/IBP</a><a href="solvents.html" class="" data-zh="溶剂统计">Solvents</a><a href="experiments.html" class="" data-zh="实验参数">Experiments</a><a href="methods.html" class="" data-zh="采集方法">Methods</a><a href="analysis.html" class="" data-zh="数据审计">Data Audit</a><a href="downloads.html" class="" data-zh="下载">Downloads</a><a href="api.html" class="" data-zh="API">API</a></nav>
-  <div class="hdr-right"><button class="langbtn" data-l="en" onclick="setLang('en')">EN</button><button class="langbtn" data-l="zh" onclick="setLang('zh')">中文</button><a class="gh" href="https://github.com/jialiangsun873-pixel/EnvtolDB" target="_blank" rel="noopener">GitHub ↗</a></div>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f2eb"><title>Page moved · EnvTolDB</title>
+<meta name="description" content="Redirect to the current EnvTolDB page."><meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="assets/site.css"><meta http-equiv="refresh" content="0; url=database/experiments/"></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 3 34.7 11.5v17L20 37 5.3 28.5v-17Z"/><path d="M20 10v20M10 15l20 10M30 15 10 25" opacity=".45"/><circle cx="20" cy="20" r="3.2" fill="currentColor" stroke="none"/></svg><span><span class="brand-name">EnvTolDB</span><span class="brand-sub">Environment-Tolerant Proteome Database</span></span></a>
+  <nav class="primary-nav" aria-label="Primary"><a href="research/" data-zh="研究">Research</a><a href="database/" data-zh="数据库">Database</a><a href="collections/" data-zh="专题集">Collections</a><a href="resources/" data-zh="资源">Resources</a><a href="about/" data-zh="关于">About</a></nav>
+  <div class="header-tools">
+    <button class="lang-button" type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button class="lang-button" type="button" data-lang="zh" aria-pressed="false">中文</button>
+    <a class="github-link" href="https://github.com/jialiangsun873-pixel/EnvtolDB" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
 </header>
-<main>
-
-<div class="note">Experimental layer: 967,054 records from curated source databases
-(FireProtDB, Meltome Atlas, BRENDA, ThermoMutDB, ProThermDB, OrganiZymeDB, pH–Tm compilation). Linked rows carry a UniProt accession;
-unlinked rows retain the source wild-type hash for provenance.</div>
-<div class="card"><h2>By kind</h2><table><tr><th>kind</th><th>records</th><th>linked</th><th>mean value</th></tr><tr><td><span class='badge'>ddG</span> ΔΔG of folding (kcal/mol)</td><td>533,071</td><td>1,410</td><td>-1.0</td><td>ΔΔG of folding (kcal/mol)</td></tr><tr><td><span class='badge'>meltome_tm</span> in-cell melting temperature (°C, TPP)</td><td>206,549</td><td>206,549</td><td>51.5</td><td>in-cell melting temperature (°C, TPP)</td></tr><tr><td><span class='badge'>brenda_pho</span> pH_optimum</td><td>49,419</td><td>32,942</td><td>-9.9</td><td>pH_optimum</td></tr><tr><td><span class='badge'>brenda_to</span> T_optimum (°C)</td><td>33,364</td><td>22,866</td><td>32.1</td><td>T_optimum (°C)</td></tr><tr><td><span class='badge'>brenda_km</span> Km, Michaelis constant (µM/mM)</td><td>27,880</td><td>1,929</td><td>-5.8</td><td>Km, Michaelis constant (µM/mM)</td></tr><tr><td><span class='badge'>brenda_ts</span> T_stability (°C)</td><td>24,787</td><td>16,926</td><td>-4.7</td><td>T_stability (°C)</td></tr><tr><td><span class='badge'>brenda_ic50</span> IC50 inhibitor concentration (µM/mM)</td><td>15,974</td><td>835</td><td>-9.9</td><td>IC50 inhibitor concentration (µM/mM)</td></tr><tr><td><span class='badge'>brenda_tn</span> kcat turnover number (s⁻¹)</td><td>14,061</td><td>1,242</td><td>772.3</td><td>kcat turnover number (s⁻¹)</td></tr><tr><td><span class='badge'>brenda_phr</span> pH_range</td><td>13,344</td><td>8,592</td><td>-28.8</td><td>pH_range</td></tr><tr><td><span class='badge'>brenda_phs</span> pH_stability</td><td>8,995</td><td>5,823</td><td>-25.6</td><td>pH_stability</td></tr><tr><td><span class='badge'>brenda_ki</span> Ki inhibition constant (µM/mM)</td><td>8,988</td><td>663</td><td>-7.1</td><td>Ki inhibition constant (µM/mM)</td></tr><tr><td><span class='badge'>brenda_sa</span> specific activity (U/mg)</td><td>8,617</td><td>459</td><td>1112.0</td><td>specific activity (U/mg)</td></tr><tr><td><span class='badge'>brenda_tr</span> T_range (°C)</td><td>7,129</td><td>4,724</td><td>-5.9</td><td>T_range (°C)</td></tr><tr><td><span class='badge'>thermomut_ddg</span> ΔΔG of mutation (kcal/mol, ThermoMutDB)</td><td>6,990</td><td>6,990</td><td>-1.1</td><td>ΔΔG of mutation (kcal/mol, ThermoMutDB)</td></tr><tr><td><span class='badge'>dTm_protherm</span> ΔTm of single-site mutations (°C)</td><td>2,921</td><td>2,921</td><td>-2.4</td><td>ΔTm of single-site mutations (°C)</td></tr><tr><td><span class='badge'>Tm_vs_pH</span> Tm at varying pH (°C)</td><td>1,883</td><td>294</td><td>59.4</td><td>Tm at varying pH (°C)</td></tr><tr><td><span class='badge'>thermomut_dtm</span> ΔTm of mutation (°C, ThermoMutDB)</td><td>1,249</td><td>1,249</td><td>-3.3</td><td>ΔTm of mutation (°C, ThermoMutDB)</td></tr><tr><td><span class='badge'>Tm_aqueous</span> absolute Tm, aqueous control (°C)</td><td>613</td><td>613</td><td>56.6</td><td>absolute Tm, aqueous control (°C)</td></tr><tr><td><span class='badge'>Tm_solvent</span> absolute Tm in solvent (°C)</td><td>610</td><td>610</td><td>44.4</td><td>absolute Tm in solvent (°C)</td></tr><tr><td><span class='badge'>dTm_solvent</span> solvent-induced ΔTm (°C)</td><td>610</td><td>610</td><td>-12.2</td><td>solvent-induced ΔTm (°C)</td></tr></table>
-<p class="muted">Full per-record browsing: download the SQLite database. Layer totals:
-533,071 (FireProtDB) + 206,549 (Meltome Atlas) + 212,558 (BRENDA stability + kinetics) + 8,239 (ThermoMutDB)
-+ 2,921 (ProTherm-L4) + 1,883 (pH–Tm) + 1,833 (OrganiZymeDB) = 967,054.</p>
-<p class="muted">Two literature-derived layers were withdrawn and are no longer counted or served; their rows are kept in
-<code>experiments_quarantine</code> in the database pending re-curation. The table-extraction layer (5,967 rows, v3.6.1): an audit
-found most source papers unrelated to enzyme stability and most values not usable as the stability measure they were labelled with.
-The DES stability layer (164 rows, v3.6.3) came from a single paper and is withdrawn pending re-curation.</p></div>
-</main>
-<footer>
-  <b>EnvTolDB</b> v3.9.0 · built 2026-11-29 · MIT (code) / CC-BY 4.0 (data) ·
-  <a href="https://github.com/jialiangsun873-pixel/EnvtolDB" target="_blank" rel="noopener">GitHub</a> ·
-  <span data-zh="引用：EnvProGen 论文（撰写中）；数据来源 UniProtKB · BacDive · OrganiZymeDB · FireProtDB · ProThermDB · Europe PMC。">Citation: EnvProGen manuscript (in preparation); sources UniProtKB · BacDive · OrganiZymeDB · FireProtDB · ProThermDB · Europe PMC.</span>
-</footer>
-<script>
-// ---- language toggle (EN default; 中文 via data-zh) ----
-function setLang(l){
-  document.documentElement.lang = l==='zh' ? 'zh-CN' : 'en';
-  document.querySelectorAll('[data-zh]').forEach(el=>{
-    if(l==='zh'){ if(!el.dataset.en) el.dataset.en = el.textContent; el.textContent = el.dataset.zh; }
-    else { if(el.dataset.en) el.textContent = el.dataset.en; }
-  });
-  document.querySelectorAll('.langbtn').forEach(b=>b.style.fontWeight = b.dataset.l===l ? '700':'400');
-  try{ localStorage.setItem('envtoldb_lang', l); }catch(e){}
-}
-document.addEventListener('DOMContentLoaded', ()=>{
-  let l='en'; try{ l = localStorage.getItem('envtoldb_lang')||'en'; }catch(e){}
-  setLang(l);
-});
-// ---- sortable tables ----
-function sortTable(th){
-  const tb = th.closest('table').querySelector('tbody') || th.closest('table');
-  const idx = Array.from(th.parentNode.children).indexOf(th);
-  const dir = th.dataset.dir === 'asc' ? -1 : 1;
-  th.dataset.dir = dir===1 ? 'asc' : 'desc';
-  const rows = Array.from(tb.querySelectorAll('tr')).filter(r=>!r.querySelector('th'));
-  rows.sort((a,b)=>{
-    const A=a.children[idx], B=b.children[idx];
-    if(!A||!B) return 0;
-    const na=parseFloat(A.textContent.replace(/[,%]/g,'')), nb=parseFloat(B.textContent.replace(/[,%]/g,''));
-    const numA=!isNaN(na)&&A.textContent.match(/[\d.]/), numB=!isNaN(nb)&&B.textContent.match(/[\d.]/);
-    let c = (numA&&numB) ? na-nb : A.textContent.localeCompare(B.textContent);
-    return c*dir;
-  });
-  rows.forEach(r=>tb.appendChild(r));
-  const pg = th.closest('[data-pg-wrap]');
-  if (pg) { pg.dataset.page='1'; pgProt(th,0); }
-}
-// ---- protein table pagination (50/page) ----
-function pgProt(btn, dir){
-  const wrap = btn.closest('[data-pg-wrap]');
-  const tb = wrap.querySelector('tbody');
-  const rows = Array.from(tb.querySelectorAll('tr'));
-  if (!rows.length) return;
-  let page = parseInt(wrap.dataset.page || '1');
-  const size = 50;
-  const maxp = Math.ceil(rows.length / size);
-  page = Math.min(maxp, Math.max(1, page + dir));
-  wrap.dataset.page = page;
-  rows.forEach((tr, i) => tr.style.display = (i >= (page-1)*size && i < page*size) ? '' : 'none');
-  wrap.querySelector('.pgstat').textContent = `page ${page} / ${maxp}  (${rows.length} proteins)`;
-}
-function pgInit(wrap){
-  const tb = wrap.querySelector('tbody');
-  const rows = Array.from(tb.querySelectorAll('tr'));
-  rows.forEach((tr, i) => tr.style.display = i < 50 ? '' : 'none');
-  const maxp = Math.max(1, Math.ceil(rows.length / 50));
-  wrap.dataset.page = '1';
-  const st = wrap.querySelector('.pgstat');
-  if (st) st.textContent = `page 1 / ${maxp}  (${rows.length} proteins)`;
-}
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('[data-pg-wrap]').forEach(pgInit);
-});
-// ---- live species filter ----
-function filterSpecies(input){
-  const q = input.value.toLowerCase();
-  document.querySelectorAll('[data-sp-row]').forEach(tr=>{
-    tr.style.display = tr.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none';
-  });
-}
-</script>
-</body></html>
+<main class="redirect-page" id="main"><p class="eyebrow">EnvTolDB</p><h1>This page has moved</h1><p><a href="database/experiments/">Continue to database/experiments/</a></p></main>
+<footer class="site-footer"><div class="footer-inner">
+<p><b>EnvTolDB</b> · MIT (code) / CC-BY 4.0 (data), subject to upstream source terms · <span data-zh="引用：EnvProGen 论文（撰写中）及底层来源数据库。">EnvProGen manuscript (in preparation) and the underlying source databases.</span></p>
+<p><a href="about/citation/">Citation</a> · <a href="about/license/">License</a> · <a href="about/contact/">Contact</a> · <a href="resources/releases/">Releases</a></p>
+</div></footer>
+<script src="assets/site.js"></script></body></html>

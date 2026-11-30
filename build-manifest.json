@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-11-30T10:39:56.856446+00:00",
+  "release": "v3.9.2",
+  "release_date": "2026-11-29",
+  "content_reviewed": "2026-11-30",
+  "base_site": "envtoldb_site",
+  "content_sha256": {
+    "navigation.json": "c7aedb3233e46b7b9ea5e5c3fa2865b90ab0cb327b461fdd510aa8806e9881e7",
+    "pages.json": "a82db524ebeff68555cd925c9debbe868a45aeaf8b7b76b27ff6080fa8749244",
+    "release_stats.json": "dc92f1c7d3e665248fd14c500e329bfdbde43c6ccf8ef5c138b764692af227fe"
+  },
+  "asset_sha256": {
+    "site.css": "f8ddff6329e2dce1ba00b8902ccbc686ac5c42a238593441f225d8ff0c4459ac",
+    "site.js": "27350fd2b57b418c226db65b056129dac7a7e93d3021d053a149f8ff92720890"
+  },
+  "pages": [
+    "/",
+    "/research/envprogen/",
+    "/research/evidence/",
+    "/research/measurements/",
+    "/research/case-studies/",
+    "/database/species/",
+    "/database/proteins/",
+    "/database/experiments/",
+    "/database/structures/",
+    "/collections/afp-ibp/",
+    "/collections/thermostability/",
+    "/collections/solvent-tolerance/",
+    "/resources/downloads/",
+    "/resources/api/",
+    "/resources/methods/",
+    "/resources/releases/",
+    "/about/citation/",
+    "/about/license/",
+    "/about/contact/",
+    "/research/",
+    "/database/",
+    "/collections/",
+    "/resources/",
+    "/about/",
+    "/species/index.html",
+    "/afp/index.html",
+    "/afp/methods.html"
+  ],
+  "metrics": {
+    "species": 309,
+    "environmental_pools": 14,
+    "proteins": 921600,
+    "experiments": 967054,
+    "structures": 296195,
+    "ec_predictions": 2746782,
+    "unique_ec": 4941,
+    "brenda_parameters": 212558,
+    "identity_annotations": 1320,
+    "literature_environment_species": 284,
+    "literature_anchored_species": 270,
+    "literature_papers": 2478,
+    "growth_statements": 488,
+    "growth_species": 153
+  }
+}

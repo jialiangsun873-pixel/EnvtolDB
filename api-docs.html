@@ -25,13 +25,19 @@ details{border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin
 .kpis{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 20px}
 .kpi{flex:1;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow-soft);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
 .kpi b{font-size:24px;display:block;letter-spacing:-.03em}.kpi span{font-size:12px;color:var(--faint)}
-</style></head><body>
-<header>
-  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.6 20.4 7.4v9.2L12 21.4 3.6 16.6V7.4Z"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 5v2.8M12 16.2V19M5.7 8.5l2.4 1.4M15.9 14.1l2.4 1.4M18.3 8.7l-2.4 1.3M8.1 14l-2.4 1.4" opacity=".5"/></svg><span>EnvTolDB<small>Environment-Tolerant Proteome Database</small></span></a>
-  <nav><a href="index.html" class="" data-zh="总览">Overview</a><a href="species/index.html" class="" data-zh="物种">Species</a><a href="afp/index.html" class="" data-zh="抗冻/冰结合">AFP/IBP</a><a href="solvents.html" class="" data-zh="溶剂统计">Solvents</a><a href="experiments.html" class="" data-zh="实验参数">Experiments</a><a href="methods.html" class="" data-zh="采集方法">Methods</a><a href="downloads.html" class="" data-zh="下载">Downloads</a><a href="api.html" class="" data-zh="API">API</a></nav>
-  
-<a class="gh" href="api.html">English API ↗</a></header>
-<main><div class="card"><h2>API（自托管实例）</h2>
+</style><meta name="description" content="EnvTolDB v3.9.2: 309 species, 921,600 protein sequences and 967,054 experimental measurements."><link rel="stylesheet" href="assets/site.css"></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 3 34.7 11.5v17L20 37 5.3 28.5v-17Z"/><path d="M20 10v20M10 15l20 10M30 15 10 25" opacity=".45"/><circle cx="20" cy="20" r="3.2" fill="currentColor" stroke="none"/></svg><span><span class="brand-name">EnvTolDB</span><span class="brand-sub">Environment-Tolerant Proteome Database</span></span></a>
+  <nav class="primary-nav" aria-label="Primary"><a href="research/" data-zh="研究">Research</a><a href="database/" data-zh="数据库">Database</a><a href="collections/" data-zh="专题集">Collections</a><a href="resources/" aria-current="page" data-zh="资源">Resources</a><a href="about/" data-zh="关于">About</a></nav>
+  <div class="header-tools">
+    <button class="lang-button" type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button class="lang-button" type="button" data-lang="zh" aria-pressed="false">中文</button>
+    <a class="github-link" href="https://github.com/jialiangsun873-pixel/EnvtolDB" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+<main id="main"><div class="card"><h2>API（自托管实例）</h2>
 <p style="font-size:13px">完整 REST API 随自托管实例提供（登录后 <code>/dataset/api</code> 查看）。
 本 GitHub Pages 镜像为静态只读版：提供浏览、聚合与下载；程序化检索请下载数据文件本地查询。</p></div>
 <div class="card"><h2>本地查询示例（下载 SQLite 后）</h2>
@@ -40,7 +46,10 @@ sqlite3 dataset.db "SELECT accession, mean_plddt, salt_bridges_per_100 FROM stru
                     WHERE salt_bridges_per_100 > 6 ORDER BY 3 DESC LIMIT 20"</pre></div>
 <div class="card"><h2>数据字典</h2><table><tr><th>字段</th><th>说明</th></tr>
 <tr><td><code>pool</code></td><td>环境组，取值见上方各池（thermo/salt/ph/solvent/meso）</td></tr><tr><td><code>grade</code></td><td>组内分级：salt=extreme|moderate；ph=acidophilic|alkaliphilic；其余见 pools 配置</td></tr><tr><td><code>lit_anchored</code></td><td>Europe PMC 严格共现检索（物种名 × 环境词，标题/摘要）是否命中</td></tr><tr><td><code>evidence_level</code></td><td>溶剂组人工评级：high / medium / medium-strain-unverified / weak / hydrocarbon-only</td></tr><tr><td><code>bacdive_value</code></td><td>BacDive 实测最优生长条件：salinity 单位 M NaCl；ph_opt 单位 pH</td></tr><tr><td><code>proteins.seq_sha256</code></td><td>序列 SHA-256；任何拷贝都可校验完整性</td></tr><tr><td><code>proteins.verified</code></td><td>人工核验标记；核验时必须写 evidence（做了什么比对）</td></tr><tr><td><code>attrs</code></td><td>自定义参数 JSON，key 受字段定义约束（类型/枚举校验）</td></tr></table></div>
-<div class="card"><h2>引用</h2><p style="font-size:13px">若在研究中使用本数据库，请引用：EnvProGen 论文（撰写中）。EnvTolDB 整合 UniProtKB 参考蛋白组、BacDive、OrganiZymeDB、FireProtDB、ProThermDB 与 Europe PMC 文献锚定，提供 231 个环境耐受/对照物种、668,888 条蛋白序列与 539,714 条实验测量的统一检索。检索接口见 API 文档。</p></div>
+<div class="card"><h2>引用</h2><p style="font-size:13px">若在研究中使用本数据库，请引用：EnvProGen 论文（撰写中）。EnvTolDB 整合 UniProtKB 参考蛋白组、BacDive、OrganiZymeDB、FireProtDB、ProThermDB 与 Europe PMC 文献锚定，提供 309 个环境耐受/对照物种、921,600 条蛋白序列与 967,054 条实验测量的统一检索。检索接口见 API 文档。</p></div>
 <p class="muted" style="text-align:center">EnvTolDB · 每条序列带 UniProt accession 与 sha256 校验和 · 更新 2026-11-18</p></main>
-<footer>引用：EnvProGen 论文（撰写中）；数据来源 UniProtKB · BacDive · OrganiZymeDB · FireProtDB · ProThermDB · Europe PMC。</footer>
-</body></html>
+<footer class="site-footer"><div class="footer-inner">
+<p><b>EnvTolDB</b> · MIT (code) / CC-BY 4.0 (data), subject to upstream source terms · <span data-zh="引用：EnvProGen 论文（撰写中）及底层来源数据库。">EnvProGen manuscript (in preparation) and the underlying source databases.</span></p>
+<p><a href="about/citation/">Citation</a> · <a href="about/license/">License</a> · <a href="about/contact/">Contact</a> · <a href="resources/releases/">Releases</a></p>
+</div></footer>
+<script src="assets/site.js"></script></body></html>

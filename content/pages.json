@@ -1,0 +1,466 @@
+{
+  "pages": [
+    {
+      "path": "/research/envprogen/",
+      "section": "research",
+      "title": "EnvProGen",
+      "title_zh": "EnvProGen 研究计划",
+      "kicker": "Research program",
+      "summary": "An evidence-led research program for connecting environmental adaptation, protein sequence, structure and experimental investigation.",
+      "summary_zh": "连接环境适应、蛋白序列、结构与实验证据的研究计划。",
+      "status": "Manuscript in preparation",
+      "evidence_level": "Research overview",
+      "sections": [
+        {
+          "heading": "From environmental context to testable hypotheses",
+          "heading_zh": "从环境背景到可检验假设",
+          "body": "EnvProGen uses EnvTolDB as its data foundation: organisms are curated by environmental dimension, proteins retain sequence and structure provenance, and experimental records remain linked to their original assay context. The research program focuses on how these layers can support reproducible enzyme-discovery and engineering workflows.",
+          "body_zh": "EnvProGen 以 EnvTolDB 为数据基础：物种按环境维度组织，蛋白保留序列与结构出处，实验记录保留原始测定条件。研究重点是如何利用这些层次支持可复现的酶发现与工程流程。"
+        },
+        {
+          "heading": "What the public site does and does not claim",
+          "heading_zh": "公开站点的主张边界",
+          "body": "The database and collection pages publish curated records, source links and documented methods. They do not publish protected split membership, unreviewed model comparisons, internal adjudication files or performance claims that have not completed independent acceptance.",
+          "body_zh": "数据库与专题页面公开经整理的记录、来源链接和方法文档；不公开受保护的划分成员、未复验的模型比较、内部裁决文件或尚未通过独立验收的性能结论。"
+        }
+      ],
+      "sources": ["/research/evidence/", "/database/", "/resources/releases/"]
+    },
+    {
+      "path": "/research/evidence/",
+      "section": "research",
+      "title": "Evidence & governance",
+      "title_zh": "证据与治理",
+      "kicker": "How records become public",
+      "summary": "Public records are separated from predictions, quarantined items and research-only artifacts, with provenance retained at every step.",
+      "summary_zh": "公开记录与预测、隔离项和仅限研究的产物分开保存，并在每一步保留出处。",
+      "status": "Published methodology",
+      "evidence_level": "Documented process",
+      "sections": [
+        {
+          "heading": "Four publication tiers",
+          "heading_zh": "四类发布层级",
+          "body": "Tier 1 contains public database records and downloads. Tier 2 contains public methods and interpretation guides. Tier 3 contains research explanations whose claims are bounded by their current evidence. Tier 4 remains internal: protected splits, raw adjudication records, unaccepted model outputs and operational laboratory systems.",
+          "body_zh": "第一层是公开数据库记录与下载；第二层是公开方法和解释指南；第三层是附有证据边界的研究说明；第四层保留在内部，包括受保护划分、原始裁决记录、未验收模型输出和实验运行系统。"
+        },
+        {
+          "heading": "Provenance is part of the record",
+          "heading_zh": "出处是记录的一部分",
+          "body": "Sequences carry UniProt accessions and SHA-256 checksums. Experimental values retain source database, source reference, unit and condition text. Literature-derived phenotypes retain the source sentence and PMID. Quarantined records remain identifiable but are excluded from served totals.",
+          "body_zh": "序列带有 UniProt accession 与 SHA-256 校验和；实验值保留来源库、来源编号、单位和条件文本；文献表型保留源句与 PMID；隔离记录保持可识别，但不计入公开总量。"
+        },
+        {
+          "heading": "Release discipline",
+          "heading_zh": "发布纪律",
+          "body": "Each release freezes its counts and changelog. The website renders global totals from one release manifest, and validation rejects stale metadata, broken local links and tables whose column counts do not match their headers.",
+          "body_zh": "每个版本冻结计数与变更记录；网站从单一发布清单渲染全局总量，验证器拒绝过期元数据、失效本地链接以及列数与表头不一致的表格。"
+        }
+      ],
+      "sources": ["/resources/releases/", "/resources/methods/", "/research/measurements/"]
+    },
+    {
+      "path": "/research/measurements/",
+      "section": "research",
+      "title": "Measurement guide",
+      "title_zh": "实验测量指南",
+      "kicker": "Interpret values before comparing them",
+      "summary": "A practical guide to endpoints, units, assay context and the comparisons that EnvTolDB does not support.",
+      "summary_zh": "关于指标、单位、测定条件和不可直接比较情形的实用指南。",
+      "status": "Published methodology",
+      "evidence_level": "Interpretation guide",
+      "sections": [
+        {
+          "heading": "Keep endpoint, unit and context together",
+          "heading_zh": "指标、单位与条件必须一起读取",
+          "body": "A ΔΔG in kcal/mol, a Tm in °C and a Km in mM are different quantities. EnvTolDB therefore presents endpoint definitions and units instead of a cross-endpoint mean. Condition text is retained because buffer, pH, solvent, protein construct and assay format can change the meaning of a value.",
+          "body_zh": "kcal/mol 的 ΔΔG、°C 的 Tm 和 mM 的 Km 是不同量。EnvTolDB 因而展示指标定义与单位，而不展示跨指标均值；条件文本同样保留，因为缓冲液、pH、溶剂、构建体和测定格式都会改变数值含义。"
+        },
+        {
+          "heading": "Assay-specific is not intrinsic",
+          "heading_zh": "测定条件特异值不等于本征值",
+          "body": "A thermal-shift or lysate-assay Tm describes the measured construct under the reported conditions. It should not be silently relabelled as an intrinsic protein melting temperature. Where multiple experiments exist for one protein, the site preserves record-level values rather than collapsing them into an unqualified protein-level label.",
+          "body_zh": "热迁移或裂解液测得的 Tm 描述特定构建体在报告条件下的表现，不应被静默改写为蛋白本征熔解温度。同一蛋白存在多个实验时，站点保留记录级数值，而不是合并为无限定的蛋白级标签。"
+        },
+        {
+          "heading": "Comparisons require a common design",
+          "heading_zh": "比较需要共同设计",
+          "body": "Cross-study comparisons are exploratory unless endpoint, unit, construct, assay format and relevant conditions are aligned. The measurement tables are intended for filtering, provenance review and study design, not for ranking proteins by a single mixed-unit score.",
+          "body_zh": "除非指标、单位、构建体、测定格式和相关条件一致，否则跨研究比较只能视为探索性。测量表用于筛选、出处审查和实验设计，不用于按单一混合单位分数给蛋白排序。"
+        }
+      ],
+      "sources": ["/database/experiments/", "/collections/thermostability/", "/collections/solvent-tolerance/"]
+    },
+    {
+      "path": "/research/case-studies/",
+      "section": "research",
+      "title": "Case studies",
+      "title_zh": "研究案例",
+      "kicker": "Questions the collections can support",
+      "summary": "Three evidence-bounded examples of how the database can frame a research question without overstating the answer.",
+      "summary_zh": "三个示例展示数据库如何提出研究问题，同时避免过度解释。",
+      "status": "Illustrative use cases",
+      "evidence_level": "No performance claim",
+      "sections": [
+        {
+          "heading": "Thermostability across environments",
+          "heading_zh": "跨环境热稳定性",
+          "body": "Start with the thermophilic and mesophilic-control pools, then filter experimental endpoints by assay context. The useful output is a traceable candidate set and a list of comparability constraints, not a universal stability ranking.",
+          "body_zh": "从嗜热与中温对照池开始，再按测定条件筛选实验指标。有用产出是可追溯候选集与可比性约束清单，而不是通用稳定性排名。"
+        },
+        {
+          "heading": "Solvent tolerance at protein level",
+          "heading_zh": "蛋白层面的溶剂耐受",
+          "body": "Species-level solvent tolerance does not establish that every protein is solvent tolerant. The solvent collection keeps organism evidence, protein annotations and measured solvent Tm separate so each claim can be evaluated at the correct level.",
+          "body_zh": "物种级溶剂耐受并不意味着每个蛋白都耐溶剂。溶剂专题将物种证据、蛋白注释和实测溶剂 Tm 分开，使每项主张能在正确层面评估。"
+        },
+        {
+          "heading": "AFP/IBP evidence grading",
+          "heading_zh": "AFP/IBP 证据分级",
+          "body": "The AFP/IBP collection distinguishes direct recombinant activity, native protein evidence, primary-literature function, transcript or homology prediction, and database-only annotation. This makes it possible to browse promising records without promoting predictions to experimental facts.",
+          "body_zh": "AFP/IBP 专题区分直接重组活性、天然蛋白证据、一手文献功能、转录组或同源预测以及仅数据库注释，从而在不把预测当作实验事实的前提下浏览候选记录。"
+        }
+      ],
+      "sources": ["/collections/thermostability/", "/collections/solvent-tolerance/", "/collections/afp-ibp/"]
+    },
+    {
+      "path": "/database/species/",
+      "section": "database",
+      "title": "Species",
+      "title_zh": "物种",
+      "kicker": "Fourteen environmental dimensions",
+      "summary": "Browse curated organisms by environmental pool, then open a species page for proteins, literature, growth conditions and provenance.",
+      "summary_zh": "按环境组浏览物种，再进入物种页查看蛋白、文献、生长条件与出处。",
+      "status": "Public data",
+      "evidence_level": "Curated records",
+      "sections": [
+        {
+          "heading": "Environmental pools are not interchangeable",
+          "heading_zh": "环境组不可互换",
+          "body": "Each pool has its own inclusion criteria and redundancy policy. Thermophilic sequences are cluster representatives; several other pools use 90% linclust representatives; controls use exact deduplication. The pool table below reports the reviewed release counts and links to the detailed species browser.",
+          "body_zh": "每个环境组有各自的入选标准与冗余策略：嗜热组使用聚类代表，其他若干组使用 90% linclust 代表，对照组使用精确去重。下表给出经审核发布的计数并链接到详细物种浏览器。"
+        }
+      ],
+      "sources": ["/species/index.html", "/resources/methods/"]
+    },
+    {
+      "path": "/database/proteins/",
+      "section": "database",
+      "title": "Proteins",
+      "title_zh": "蛋白",
+      "kicker": "Sequence, annotation and structure",
+      "summary": "Access protein records through species pages, the static protein viewer, downloads and the self-hosted API.",
+      "summary_zh": "通过物种页、静态蛋白查看器、下载和自托管 API 访问蛋白记录。",
+      "status": "Public data",
+      "evidence_level": "Curated records",
+      "sections": [
+        {
+          "heading": "Start from a species or an accession",
+          "heading_zh": "从物种或 accession 开始",
+          "body": "The species browser is the primary route into protein tables. Protein pages retain accession, sequence length, verification state, available structure metrics, CLEAN EC predictions and linked experimental records. The viewer reads the per-species JSON payload generated with the site.",
+          "body_zh": "物种浏览器是进入蛋白表的主要入口。蛋白页保留 accession、序列长度、核验状态、可用结构指标、CLEAN EC 预测和关联实验记录；查看器读取与站点一起生成的物种 JSON 数据。"
+        },
+        {
+          "heading": "Sequence integrity",
+          "heading_zh": "序列完整性",
+          "body": "Protein sequences are distributed with SHA-256 checksums. FASTA and database downloads should be verified against the release checksum manifest before analysis.",
+          "body_zh": "蛋白序列随附 SHA-256 校验和。分析前应使用发布校验清单核对 FASTA 与数据库下载。"
+        }
+      ],
+      "sources": ["/species/index.html", "/protein/view.html", "/resources/downloads/", "/resources/api/"]
+    },
+    {
+      "path": "/database/experiments/",
+      "section": "database",
+      "title": "Experimental measurements",
+      "title_zh": "实验测量",
+      "kicker": "Endpoint-first, unit-aware",
+      "summary": "Explore experimental records by source and endpoint without collapsing unlike quantities into a single average.",
+      "summary_zh": "按来源和指标浏览实验记录，不把不同量合并为单一均值。",
+      "status": "Public data",
+      "evidence_level": "Source-linked measurements",
+      "sections": [
+        {
+          "heading": "Read the endpoint dictionary first",
+          "heading_zh": "先读指标字典",
+          "body": "The table below lists the endpoint families served by EnvTolDB. Values must be filtered by endpoint and unit before any summary is calculated. The source rows partition the served release inventory; they should not be combined with quarantined or overlapping annotation layers.",
+          "body_zh": "下表列出 EnvTolDB 提供的指标族。计算任何汇总前必须按指标和单位筛选。来源行划分公开版本清单；不应再与隔离层或重叠注释层相加。"
+        },
+        {
+          "heading": "Withdrawn layers remain quarantined",
+          "heading_zh": "撤回层级保持隔离",
+          "body": "The literature table-extraction layer and the DES stability layer are not served as experimental evidence. They remain in quarantine for possible re-curation and are excluded from the public measurement total.",
+          "body_zh": "文献表格抽取层与 DES 稳定性层不作为实验证据发布；它们保留在隔离区等待重新整理，不计入公开测量总量。"
+        }
+      ],
+      "sources": ["/research/measurements/", "/resources/api/"]
+    },
+    {
+      "path": "/database/structures/",
+      "section": "database",
+      "title": "Structures & annotations",
+      "title_zh": "结构与注释",
+      "kicker": "Predicted structure with explicit limits",
+      "summary": "AlphaFold-derived records, CLEAN EC predictions and identity annotations are exposed as separate evidence layers.",
+      "summary_zh": "AlphaFold 结构记录、CLEAN EC 预测和身份注释作为独立证据层展示。",
+      "status": "Public data",
+      "evidence_level": "Prediction and annotation layers",
+      "sections": [
+        {
+          "heading": "Structure metrics are descriptors, not experiments",
+          "heading_zh": "结构指标是描述量，不是实验",
+          "body": "AlphaFold records provide pLDDT and salt-bridge density where available. These descriptors can support prioritization but do not establish stability, activity or assay-specific function on their own.",
+          "body_zh": "AlphaFold 记录在可用时提供 pLDDT 与盐桥密度。这些描述量可用于优先级排序，但不能单独证明稳定性、活性或测定条件下的功能。"
+        },
+        {
+          "heading": "Prediction confidence remains visible",
+          "heading_zh": "预测置信度保持可见",
+          "body": "CLEAN EC predictions retain confidence scores and are labelled as predictions. BRENDA identity annotations retain their source and meaning, including metal-ion dependence, inhibitors and oxygen sensitivity.",
+          "body_zh": "CLEAN EC 预测保留置信度并明确标记为预测；BRENDA 身份注释保留来源与含义，包括金属离子依赖、抑制剂和氧敏感性。"
+        }
+      ],
+      "sources": ["/database/proteins/", "/resources/api/"]
+    },
+    {
+      "path": "/collections/afp-ibp/",
+      "section": "collections",
+      "title": "Antifreeze / ice-binding proteins",
+      "title_zh": "抗冻与冰结合蛋白",
+      "kicker": "Featured curated collection",
+      "summary": "A conservative AFP/IBP subset with graded evidence, explicit exclusions and accession-level provenance.",
+      "summary_zh": "保守整理的 AFP/IBP 子集，具有分级证据、明确排除项和 accession 级出处。",
+      "status": "Public collection",
+      "evidence_level": "Five-level evidence grading",
+      "sections": [
+        {
+          "heading": "Evidence is graded, not binary",
+          "heading_zh": "证据分级而非二元判断",
+          "body": "Records distinguish direct recombinant activity, native protein evidence, primary-literature function, transcript or homology prediction, and database-only annotation. A cold habitat or an AFP keyword hit alone is not sufficient for inclusion.",
+          "body_zh": "记录区分直接重组活性、天然蛋白证据、一手文献功能、转录组或同源预测以及仅数据库注释。仅凭寒冷生境或 AFP 关键词命中不足以纳入。"
+        },
+        {
+          "heading": "Independent of the core pools",
+          "heading_zh": "独立于核心环境组",
+          "body": "The AFP/IBP subset is curated in separate tables. Its taxa and protein records are not added to the 14 core environmental pools, so core species membership, protein counts and clustering balance remain unchanged.",
+          "body_zh": "AFP/IBP 子集保存在独立表中，其物种与蛋白记录不计入 14 个核心环境组，因此核心物种成员、蛋白计数和聚类平衡保持不变。"
+        }
+      ],
+      "sources": ["/afp/index.html", "/afp/methods.html", "/afp/downloads/afp_ibp.json"]
+    },
+    {
+      "path": "/collections/thermostability/",
+      "section": "collections",
+      "title": "Thermostability",
+      "title_zh": "热稳定性",
+      "kicker": "Collection guide",
+      "summary": "A route into thermal endpoints, environmental contrasts and the assay-context rules needed for responsible comparison.",
+      "summary_zh": "进入热学指标、环境对比和负责任比较所需测定条件规则的入口。",
+      "status": "Public collection guide",
+      "evidence_level": "Mixed experimental endpoints",
+      "sections": [
+        {
+          "heading": "Choose the endpoint before the comparison",
+          "heading_zh": "先选指标再比较",
+          "body": "ΔΔG, ΔTm, Tm, in-cell melt temperature and thermal-shift assays answer different questions. Filter by endpoint and assay context before contrasting thermophilic organisms with mesophilic controls.",
+          "body_zh": "ΔΔG、ΔTm、Tm、细胞内熔解温度与热迁移测定回答不同问题。对比嗜热生物与中温对照前，应先按指标和测定条件筛选。"
+        },
+        {
+          "heading": "Do not merge assay-specific labels",
+          "heading_zh": "不要合并测定特异标签",
+          "body": "Where a protein has multiple experimental contexts, the record-level values remain authoritative. Any protein-level summary must state its aggregation rule and must not be presented as an intrinsic Tm without supporting evidence.",
+          "body_zh": "同一蛋白存在多个实验条件时，以记录级数值为准。任何蛋白级汇总都必须说明聚合规则；没有支持性证据时不得呈现为本征 Tm。"
+        }
+      ],
+      "sources": ["/database/experiments/", "/research/measurements/", "/species/thermo.html", "/species/meso.html"]
+    },
+    {
+      "path": "/collections/solvent-tolerance/",
+      "section": "collections",
+      "title": "Solvent tolerance",
+      "title_zh": "溶剂耐受",
+      "kicker": "Collection guide",
+      "summary": "Organism-level tolerance, protein-level annotation and solvent Tm are kept as separate claims.",
+      "summary_zh": "物种级耐受、蛋白级注释与溶剂 Tm 作为不同主张分开保存。",
+      "status": "Public collection guide",
+      "evidence_level": "Graded organism evidence",
+      "sections": [
+        {
+          "heading": "Three levels of evidence",
+          "heading_zh": "三层证据",
+          "body": "The solvent collection separates documented organism tolerance, protein annotations recovered from the literature, and measured solvent effects. A positive result at one level does not automatically establish the next.",
+          "body_zh": "溶剂专题区分有文献记录的物种耐受、从文献整理的蛋白注释，以及实测溶剂效应。某一层的阳性结果不会自动证明下一层。"
+        },
+        {
+          "heading": "Solvent identity and conditions matter",
+          "heading_zh": "溶剂身份与条件很重要",
+          "body": "Solvent Tm comparisons should retain solvent identity, concentration, buffer, pH and temperature where reported. Aggregated views are descriptive and should not be interpreted as a universal solvent-tolerance ranking.",
+          "body_zh": "溶剂 Tm 比较应保留报告中的溶剂身份、浓度、缓冲液、pH 和温度。聚合视图仅作描述，不应解释为通用耐溶剂排名。"
+        }
+      ],
+      "sources": ["/solvents.html", "/database/experiments/", "/species/solvent.html"]
+    },
+    {
+      "path": "/resources/downloads/",
+      "section": "resources",
+      "title": "Downloads",
+      "title_zh": "下载",
+      "kicker": "Release assets",
+      "summary": "Database, sequence, table and collection downloads with checksum verification.",
+      "summary_zh": "数据库、序列、表格和专题下载，并提供校验和验证。",
+      "status": "Public data",
+      "evidence_level": "Release assets",
+      "sections": [
+        {
+          "heading": "Verify before use",
+          "heading_zh": "使用前先校验",
+          "body": "Download the checksum manifest together with the data assets. A matching SHA-256 confirms file integrity; it does not by itself establish scientific validity or fitness for a particular analysis.",
+          "body_zh": "下载数据时应同时获取校验清单。SHA-256 匹配确认文件完整性，但本身不证明科学有效性或对特定分析的适用性。"
+        }
+      ],
+      "sources": ["/resources/releases/", "/collections/afp-ibp/"]
+    },
+    {
+      "path": "/resources/api/",
+      "section": "resources",
+      "title": "API & schema",
+      "title_zh": "API 与数据结构",
+      "kicker": "Programmatic access",
+      "summary": "The public static site is complemented by a self-hosted REST API and a documented SQLite schema.",
+      "summary_zh": "公开静态站点配合自托管 REST API 与 SQLite 结构文档。",
+      "status": "Public documentation",
+      "evidence_level": "Interface documentation",
+      "sections": [
+        {
+          "heading": "Choose the access route",
+          "heading_zh": "选择访问方式",
+          "body": "Use the SQLite download for reproducible offline analysis, per-species JSON for the static protein viewer, or the self-hosted REST API for filtered queries. API availability depends on the deployed instance and is not implied by the static GitHub Pages site.",
+          "body_zh": "离线可复现分析可使用 SQLite 下载；静态蛋白查看器使用物种 JSON；筛选查询可使用自托管 REST API。API 可用性取决于部署实例，静态 GitHub Pages 本身不提供 API 服务。"
+        },
+        {
+          "heading": "Schema principles",
+          "heading_zh": "结构原则",
+          "body": "Core tables separate species, proteins, experiments, structures, annotations and evidence. Experimental records retain endpoint, value, unit, condition, source and source reference. Quarantine tables are not part of the served experimental layer.",
+          "body_zh": "核心表区分物种、蛋白、实验、结构、注释和证据。实验记录保留指标、数值、单位、条件、来源和来源编号；隔离表不属于公开实验层。"
+        }
+      ],
+      "sources": ["/resources/downloads/", "/database/experiments/"]
+    },
+    {
+      "path": "/resources/methods/",
+      "section": "resources",
+      "title": "Methods",
+      "title_zh": "方法",
+      "kicker": "Collection and curation",
+      "summary": "How organisms, sequences, literature evidence and experimental records are collected, normalized and released.",
+      "summary_zh": "物种、序列、文献证据和实验记录如何采集、标准化并发布。",
+      "status": "Published methodology",
+      "evidence_level": "Documented workflow",
+      "sections": [
+        {
+          "heading": "Shared sequence pipeline",
+          "heading_zh": "共用序列管线",
+          "body": "Scientific names are resolved through UniProt taxonomy, reference proteomes are preferred, sequences are filtered to standard amino acids and a minimum length of 50 residues, and redundancy is handled according to the documented pool policy.",
+          "body_zh": "学名通过 UniProt taxonomy 解析，优先使用参考蛋白组；序列过滤为标准氨基酸且长度不少于 50 aa；冗余按各环境组公开策略处理。"
+        },
+        {
+          "heading": "Literature and phenotype extraction",
+          "heading_zh": "文献与表型抽取",
+          "body": "Europe PMC title/abstract searches anchor species to environmental terms. Growth-condition statements retain their source sentence and PMID, and automated checks test sentence presence, species mention and internal range consistency. AI-assisted review is disclosed and is not described as human curation.",
+          "body_zh": "Europe PMC 标题/摘要检索将物种与环境词关联。生长条件陈述保留源句与 PMID；自动检查验证源句存在、物种被提及以及范围内部一致性。AI 辅助审查明确披露，不称为人工策展。"
+        },
+        {
+          "heading": "AFP/IBP is curated separately",
+          "heading_zh": "AFP/IBP 独立策展",
+          "body": "The AFP/IBP subset uses separate tables and evidence classes. Identity conflicts and keyword false positives are quarantined rather than silently included.",
+          "body_zh": "AFP/IBP 子集使用独立表和证据类别；身份冲突与关键词假阳性进入隔离，而不是静默纳入。"
+        }
+      ],
+      "sources": ["/afp/methods.html", "/research/evidence/"]
+    },
+    {
+      "path": "/resources/releases/",
+      "section": "resources",
+      "title": "Releases",
+      "title_zh": "版本发布",
+      "kicker": "Versioned data snapshots",
+      "summary": "Release counts, changes and withdrawal history in one place.",
+      "summary_zh": "集中呈现版本计数、变更与撤回历史。",
+      "status": "Public release history",
+      "evidence_level": "Frozen release manifest",
+      "sections": [
+        {
+          "heading": "Current release",
+          "heading_zh": "当前版本",
+          "body": "The current public snapshot is rendered from the release manifest. Global totals on the homepage, database pages and metadata are generated from the same source.",
+          "body_zh": "当前公开快照由发布清单渲染；首页、数据库页和元数据中的全局总量来自同一来源。"
+        },
+        {
+          "heading": "Withdrawals are part of the record",
+          "heading_zh": "撤回也是记录的一部分",
+          "body": "The changelog records withdrawn layers and the reason for withdrawal. Quarantined data remain identifiable for audit but are excluded from served experimental totals.",
+          "body_zh": "变更记录保留撤回层级及其原因；隔离数据保持可识别以供审计，但不计入公开实验总量。"
+        }
+      ],
+      "sources": ["/resources/downloads/", "/research/evidence/"]
+    },
+    {
+      "path": "/about/citation/",
+      "section": "about",
+      "title": "Citation",
+      "title_zh": "引用",
+      "kicker": "Use and attribution",
+      "summary": "How to cite EnvTolDB and the underlying data sources.",
+      "summary_zh": "如何引用 EnvTolDB 及其底层数据来源。",
+      "status": "Public documentation",
+      "evidence_level": "Attribution guidance",
+      "sections": [
+        {
+          "heading": "Cite the database and the sources",
+          "heading_zh": "同时引用数据库与来源",
+          "body": "If you use EnvTolDB, cite the EnvProGen manuscript when available and the underlying source databases listed for the records you used. Record the release version and download date so the analysis can be reproduced.",
+          "body_zh": "使用 EnvTolDB 时，请在可用后引用 EnvProGen 论文，并引用所使用记录的底层来源数据库。同时记录版本和下载日期，以便复现分析。"
+        }
+      ],
+      "sources": ["/resources/releases/", "/about/license/"]
+    },
+    {
+      "path": "/about/license/",
+      "section": "about",
+      "title": "License & source terms",
+      "title_zh": "许可与来源条款",
+      "kicker": "Reuse conditions",
+      "summary": "Code and data licenses, plus the upstream terms that continue to apply.",
+      "summary_zh": "代码与数据许可，以及继续适用的上游条款。",
+      "status": "Public documentation",
+      "evidence_level": "License statement",
+      "sections": [
+        {
+          "heading": "Code and data",
+          "heading_zh": "代码与数据",
+          "body": "EnvTolDB code is released under MIT and database content under CC-BY 4.0, subject to the terms of the upstream sources. Users are responsible for checking source-specific restrictions before redistribution.",
+          "body_zh": "EnvTolDB 代码采用 MIT，数据库内容采用 CC-BY 4.0，并受上游来源条款约束。再分发前，使用者应检查具体来源的限制。"
+        }
+      ],
+      "sources": ["/about/citation/"]
+    },
+    {
+      "path": "/about/contact/",
+      "section": "about",
+      "title": "Contact",
+      "title_zh": "联系",
+      "kicker": "Corrections and collaboration",
+      "summary": "Use the project repository for corrections, issues and source-level evidence.",
+      "summary_zh": "通过项目仓库提交更正、问题或来源级证据。",
+      "status": "Public documentation",
+      "evidence_level": "Project channel",
+      "sections": [
+        {
+          "heading": "Report a record-level issue",
+          "heading_zh": "报告记录级问题",
+          "body": "Open an issue in the EnvTolDB repository and include the accession or species, the field in question, the proposed correction and a checkable source. Do not include private research artifacts or protected split information.",
+          "body_zh": "请在 EnvTolDB 仓库提交 issue，并包含 accession 或物种、相关字段、建议更正和可核来源；不要包含私人研究产物或受保护划分信息。"
+        }
+      ],
+      "sources": ["https://github.com/jialiangsun873-pixel/EnvtolDB"]
+    }
+  ]
+}

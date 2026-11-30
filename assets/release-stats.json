@@ -1,0 +1,208 @@
+{
+  "release": "v3.9.2",
+  "release_date": "2026-11-29",
+  "content_reviewed": "2026-11-30",
+  "status": "public_release_snapshot",
+  "provenance": {
+    "source": "datasetdb/dataset.db",
+    "source_release": "v3.9.2",
+    "note": "Counts were recomputed read-only from the current release database and reconciled with the v3.9.2 Git release. The build fails if a page introduces a conflicting hard-coded total."
+  },
+  "metrics": {
+    "species": 309,
+    "environmental_pools": 14,
+    "proteins": 921600,
+    "experiments": 967054,
+    "structures": 296195,
+    "ec_predictions": 2746782,
+    "unique_ec": 4941,
+    "brenda_parameters": 212558,
+    "identity_annotations": 1320,
+    "literature_environment_species": 284,
+    "literature_anchored_species": 270,
+    "literature_papers": 2478,
+    "growth_statements": 488,
+    "growth_species": 153
+  },
+  "collections": {
+    "afp_ibp": {
+      "included_taxa": 12,
+      "protein_records": 28,
+      "metazoan_records": 21,
+      "evidence_rows": 69,
+      "note": "Curated independently of the 14 core environmental pools; not added to core totals."
+    }
+  },
+  "pools": [
+    {
+      "key": "thermo",
+      "label": "Thermophilic",
+      "label_zh": "嗜热",
+      "species": 87,
+      "proteins": 36295,
+      "structures": 36295,
+      "linked_experiments": 203
+    },
+    {
+      "key": "salt",
+      "label": "Halophilic",
+      "label_zh": "耐盐",
+      "species": 86,
+      "proteins": 357067,
+      "structures": 60914,
+      "linked_experiments": 301
+    },
+    {
+      "key": "ph",
+      "label": "Acid/Alkaliphilic",
+      "label_zh": "耐酸碱",
+      "species": 26,
+      "proteins": 76705,
+      "structures": 24408,
+      "linked_experiments": 600
+    },
+    {
+      "key": "solvent",
+      "label": "Solvent-tolerant",
+      "label_zh": "耐溶剂",
+      "species": 14,
+      "proteins": 99627,
+      "structures": 48912,
+      "linked_experiments": 798
+    },
+    {
+      "key": "cold",
+      "label": "Cold-adapted",
+      "label_zh": "嗜冷",
+      "species": 30,
+      "proteins": 118625,
+      "structures": 42777,
+      "linked_experiments": 1461
+    },
+    {
+      "key": "meso",
+      "label": "Mesophilic controls",
+      "label_zh": "中温对照",
+      "species": 25,
+      "proteins": 126616,
+      "structures": 129,
+      "linked_experiments": 121445
+    },
+    {
+      "key": "piezo",
+      "label": "Piezophilic",
+      "label_zh": "嗜压",
+      "species": 5,
+      "proteins": 10354,
+      "structures": 8254,
+      "linked_experiments": 14
+    },
+    {
+      "key": "rad",
+      "label": "Radiation-resistant",
+      "label_zh": "耐辐射",
+      "species": 6,
+      "proteins": 12073,
+      "structures": 11903,
+      "linked_experiments": 37
+    },
+    {
+      "key": "metal",
+      "label": "Metal-resistant",
+      "label_zh": "耐重金属",
+      "species": 6,
+      "proteins": 11552,
+      "structures": 11512,
+      "linked_experiments": 125
+    },
+    {
+      "key": "endolithic",
+      "label": "Endolithic",
+      "label_zh": "石内内生",
+      "species": 2,
+      "proteins": 6,
+      "structures": 6,
+      "linked_experiments": 0
+    },
+    {
+      "key": "xerophilic",
+      "label": "Xerophilic",
+      "label_zh": "耐干燥",
+      "species": 4,
+      "proteins": 738,
+      "structures": 0,
+      "linked_experiments": 925
+    },
+    {
+      "key": "arsenic",
+      "label": "Arsenic-resistant",
+      "label_zh": "耐砷",
+      "species": 7,
+      "proteins": 32331,
+      "structures": 21885,
+      "linked_experiments": 2051
+    },
+    {
+      "key": "magnetotactic",
+      "label": "Magnetotactic",
+      "label_zh": "趋磁",
+      "species": 5,
+      "proteins": 23304,
+      "structures": 19767,
+      "linked_experiments": 0
+    },
+    {
+      "key": "oligotrophic",
+      "label": "Oligotrophic",
+      "label_zh": "耐贫营养",
+      "species": 6,
+      "proteins": 16307,
+      "structures": 9433,
+      "linked_experiments": 64
+    }
+  ],
+  "experiment_sources": [
+    {
+      "source": "FireProtDB",
+      "records": 533071,
+      "endpoint": "ddG / ΔTm",
+      "reference": "https://doi.org/10.1093/nar/gkab799"
+    },
+    {
+      "source": "BRENDA",
+      "records": 212558,
+      "endpoint": "temperature / pH optima and stability; Km / kcat / Ki / IC50 / specific activity",
+      "reference": "https://www.brenda-enzymes.org"
+    },
+    {
+      "source": "Meltome Atlas",
+      "records": 206549,
+      "endpoint": "in-cell Tm",
+      "reference": "https://doi.org/10.1038/s41592-020-0801-4"
+    },
+    {
+      "source": "ThermoMutDB",
+      "records": 8239,
+      "endpoint": "ddG / ΔTm",
+      "reference": "http://thermomutdb.pathotrack.health"
+    },
+    {
+      "source": "ProThermDB-L4",
+      "records": 2921,
+      "endpoint": "ΔTm",
+      "reference": "https://doi.org/10.1093/nar/gkaa1070"
+    },
+    {
+      "source": "pH–Tm compilation",
+      "records": 1883,
+      "endpoint": "Tm vs pH",
+      "reference": ""
+    },
+    {
+      "source": "OrganiZymeDB",
+      "records": 1833,
+      "endpoint": "solvent Tm",
+      "reference": "https://doi.org/10.1093/nar/gkag1069"
+    }
+  ]
+}
